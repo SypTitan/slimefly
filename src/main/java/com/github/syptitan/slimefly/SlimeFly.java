@@ -9,6 +9,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import io.papermc.paper.command.brigadier.BasicCommand;
+import net.kyori.adventure.text.TextComponent;
 
 public class SlimeFly extends JavaPlugin implements Listener {
     
@@ -21,12 +22,13 @@ public class SlimeFly extends JavaPlugin implements Listener {
     private boolean griefprevention_enabled;
     private boolean plotsquared_enabled;
 
-    private String message_enable;
-    private String message_disable;
-    private String message_auto_disable;
-    private String message_no_perm;
-    private String message_already_off;
-    private String message_already_flying;
+    private TextComponent message_enable;
+    private TextComponent message_disable;
+    private TextComponent message_auto_disable;
+    private TextComponent message_no_perm;
+    private TextComponent message_already_off;
+    private TextComponent message_already_flying;
+    private TextComponent message_reload;
 
 
     
@@ -58,12 +60,13 @@ public class SlimeFly extends JavaPlugin implements Listener {
             Bukkit.getLogger().warning("[SlimeFly] No claim providers have been enabled, claimfly will be useless");
         }
         
-        message_enable = config.getString("string-enabled");
-        message_disable = config.getString("string-disabled");
-        message_auto_disable = config.getString("string-auto-disabled");
-        message_no_perm = config.getString("string-no-permission");
-        message_already_off = config.getString("string-already-off");
-        message_already_flying = config.getString("string-already-flying");
+        message_enable = StringUtil.deserialiseString(config.getString("string-enabled"));
+        message_disable = StringUtil.deserialiseString(config.getString("string-disabled"));
+        message_auto_disable = StringUtil.deserialiseString(config.getString("string-auto-disabled"));
+        message_no_perm = StringUtil.deserialiseString(config.getString("string-no-permission"));
+        message_already_off = StringUtil.deserialiseString(config.getString("string-already-off"));
+        message_already_flying = StringUtil.deserialiseString(config.getString("string-already-flying"));
+        message_reload = StringUtil.deserialiseString(config.getString("string-reload"));
         
 
         
@@ -100,12 +103,13 @@ public class SlimeFly extends JavaPlugin implements Listener {
             Bukkit.getLogger().warning("[SlimeFly] No claim providers have been enabled, claimfly will be useless");
         }
         
-        message_enable = config.getString("string-enabled");
-        message_disable = config.getString("string-disabled");
-        message_auto_disable = config.getString("string-auto-disabled");
-        message_no_perm = config.getString("string-no-permission");
-        message_already_off = config.getString("string-already-off");
-        message_already_flying = config.getString("string-already-flying");
+        message_enable = StringUtil.deserialiseString(config.getString("string-enabled"));
+        message_disable = StringUtil.deserialiseString(config.getString("string-disabled"));
+        message_auto_disable = StringUtil.deserialiseString(config.getString("string-auto-disabled"));
+        message_no_perm = StringUtil.deserialiseString(config.getString("string-no-permission"));
+        message_already_off = StringUtil.deserialiseString(config.getString("string-already-off"));
+        message_already_flying = StringUtil.deserialiseString(config.getString("string-already-flying"));
+        message_reload = StringUtil.deserialiseString(config.getString("string-reload"));
 
         manager.reloadConfig();
     }
@@ -140,28 +144,32 @@ public class SlimeFly extends JavaPlugin implements Listener {
     }
 
     
-    public String getMessage_enable() {
+    public TextComponent getMessage_enable() {
         return message_enable;
     }
 
-    public String getMessage_disable() {
+    public TextComponent getMessage_disable() {
         return message_disable;
     }
 
-    public String getMessage_auto_disable() {
+    public TextComponent getMessage_auto_disable() {
         return message_auto_disable;
     }
 
-    public String getMessage_no_perm() {
+    public TextComponent getMessage_no_perm() {
         return message_no_perm;
     }
 
-    public String getMessage_already_off() {
+    public TextComponent getMessage_already_off() {
         return message_already_off;
     }
 
-    public String getMessage_already_flying() {
+    public TextComponent getMessage_already_flying() {
         return message_already_flying;
+    }
+
+    public TextComponent getMessage_reload() {
+        return message_reload;
     }
 
 }

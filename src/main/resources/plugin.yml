@@ -1,5 +1,5 @@
 name: SlimeFly
-version: 1.2.0
+version: 1.3.0
 main: com.github.syptitan.slimefly.SlimeFly
 description: Allows for flying in claims
 author: SypTitan
@@ -22,8 +22,11 @@ commands:
   claimfly:
     aliases: [claimfly, cfly]
     description: "Enable or disable flying in claims"
-    usage: "/claimfly <on|off|toggle>"
+    usage: "/claimfly [on|off|toggle]"
+    permission: slimefly.use
 
   claimflyreload:
+    aliases: [claimflyreload]
     description: "Reload the claimfly configuration"
     usage: "/claimflyreload"
+    permission: slimefly.admin

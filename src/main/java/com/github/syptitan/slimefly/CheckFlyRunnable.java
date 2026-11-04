@@ -6,6 +6,8 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
+import net.kyori.adventure.text.TextComponent;
+
 public class CheckFlyRunnable extends BukkitRunnable {
     /*
         Checks whether the player is online, flying, and in a claim
@@ -13,9 +15,9 @@ public class CheckFlyRunnable extends BukkitRunnable {
     
     private final UUID uuid;
     private final FlyEnableManager manager;
-    private final String disable_message;
+    private final TextComponent disable_message;
 
-    public CheckFlyRunnable(UUID uuid, FlyEnableManager manager, String disable_message) {
+    public CheckFlyRunnable(UUID uuid, FlyEnableManager manager, TextComponent disable_message) {
         this.uuid = uuid;
         this.manager = manager;
         this.disable_message = disable_message;
@@ -29,6 +31,11 @@ public class CheckFlyRunnable extends BukkitRunnable {
         }
 
         if (!manager.getFlyEnabled(player)) {
+            this.cancel();
+        }
+
+        if (!player.getAllowFlight()) {
+            manager.setFly(player, false);
             this.cancel();
         }
 

@@ -15,7 +15,7 @@ public class ReloadCommand implements BasicCommand {
     public void execute(CommandSourceStack source, String[] args) {
         plugin.reloadConfiguration();
 
-        source.getSender().sendMessage("Claimfly configuration reloaded!");
+        source.getSender().sendMessage(plugin.getMessage_reload());
     }
 
     @Override
