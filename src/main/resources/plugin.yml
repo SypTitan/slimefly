@@ -1,5 +1,5 @@
 name: SlimeFly
-version: 1.4.0
+version: 2.0.0
 main: com.github.syptitan.slimefly.SlimeFly
 description: Allows for flying in claims
 author: SypTitan
@@ -12,11 +12,18 @@ permissions:
     description: "Allows using /claimfly to fly in any trusted claims"
     default: op
 
+  slimefly.auto:
+    description: "Allows using /claimfly auto to automatically enable claimfly where possible"
+    default: op
+    children:
+      slimefly.use: true
+
   slimefly.admin:
     description: "Allows toggling other people's /claimfly"
     default: op
     children:
       slimefly.use: true
+      slimefly.auto: true
 
 commands:
   claimfly:

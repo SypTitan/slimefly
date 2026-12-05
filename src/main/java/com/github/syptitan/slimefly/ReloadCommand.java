@@ -4,8 +4,9 @@ import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 
 public class ReloadCommand implements BasicCommand {
-    
-    SlimeFly plugin;
+
+    private final SlimeFly plugin;
+
 
     public ReloadCommand(SlimeFly plugin) {
         this.plugin = plugin;
@@ -15,7 +16,7 @@ public class ReloadCommand implements BasicCommand {
     public void execute(CommandSourceStack source, String[] args) {
         plugin.reloadConfiguration();
 
-        source.getSender().sendMessage(plugin.getMessage_reload());
+        source.getSender().sendMessage(plugin.getStringManager().getMessage_reload());
     }
 
     @Override

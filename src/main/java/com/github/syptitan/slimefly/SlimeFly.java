@@ -9,11 +9,11 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import io.papermc.paper.command.brigadier.BasicCommand;
-import net.kyori.adventure.text.TextComponent;
 
 public class SlimeFly extends JavaPlugin implements Listener {
-    
+
     private FlyEnableManager manager;
+    private StringManager strings;
 
     private int checkdelay;
     private int slowfalling_time;
@@ -22,24 +22,14 @@ public class SlimeFly extends JavaPlugin implements Listener {
     private boolean griefprevention_enabled;
     private boolean plotsquared_enabled;
 
-    private TextComponent message_enable;
-    private TextComponent message_disable;
-    private TextComponent message_auto_disable;
-    private TextComponent message_no_perm;
-    private TextComponent message_already_off;
-    private TextComponent message_already_flying;
-    private TextComponent message_reload;
-
-
-    
     @Override
     public void onEnable() {
         Bukkit.getPluginManager().registerEvents(this, this);
 
         saveDefaultConfig();
-        
+
         FileConfiguration config = getConfig();
-        
+
         checkdelay = config.getInt("check-delay");
         slowfalling_time = config.getInt("slowfalling-time");
         slowfalling_manual = config.getBoolean("manual-slowfalling");
@@ -47,8 +37,8 @@ public class SlimeFly extends JavaPlugin implements Listener {
         griefprevention_enabled = config.getBoolean("enable-griefprevention");
         plotsquared_enabled = config.getBoolean("enable-plotsquared");
 
-        if (!Bukkit.getPluginManager().isPluginEnabled("GriefPrevention")) { 
-            griefprevention_enabled = false; 
+        if (!Bukkit.getPluginManager().isPluginEnabled("GriefPrevention")) {
+            griefprevention_enabled = false;
             Bukkit.getLogger().warning("[SlimeFly] Griefprevention is enabled in config but not present!");
         }
         if (!Bukkit.getPluginManager().isPluginEnabled("PlotSquared")) {
@@ -59,19 +49,10 @@ public class SlimeFly extends JavaPlugin implements Listener {
         if (!griefprevention_enabled && !plotsquared_enabled) {
             Bukkit.getLogger().warning("[SlimeFly] No claim providers have been enabled, claimfly will be useless");
         }
-        
-        message_enable = StringUtil.deserialiseString(config.getString("string-enabled"));
-        message_disable = StringUtil.deserialiseString(config.getString("string-disabled"));
-        message_auto_disable = StringUtil.deserialiseString(config.getString("string-auto-disabled"));
-        message_no_perm = StringUtil.deserialiseString(config.getString("string-no-permission"));
-        message_already_off = StringUtil.deserialiseString(config.getString("string-already-off"));
-        message_already_flying = StringUtil.deserialiseString(config.getString("string-already-flying"));
-        message_reload = StringUtil.deserialiseString(config.getString("string-reload"));
-        
 
-        
+        strings = new StringManager(config);
         manager = new FlyEnableManager(this);
-        
+
         BasicCommand flycmd = new ClaimFlyCommand(manager, this);
         registerCommand("claimfly", flycmd);
         registerCommand("cfly", flycmd);
@@ -90,8 +71,8 @@ public class SlimeFly extends JavaPlugin implements Listener {
         griefprevention_enabled = config.getBoolean("enable-griefprevention");
         plotsquared_enabled = config.getBoolean("enable-plotsquared");
 
-        if (!Bukkit.getPluginManager().isPluginEnabled("GriefPrevention")) { 
-            griefprevention_enabled = false; 
+        if (!Bukkit.getPluginManager().isPluginEnabled("GriefPrevention")) {
+            griefprevention_enabled = false;
             Bukkit.getLogger().warning("[SlimeFly] Griefprevention is enabled in config but not present!");
         }
         if (!Bukkit.getPluginManager().isPluginEnabled("PlotSquared")) {
@@ -102,25 +83,25 @@ public class SlimeFly extends JavaPlugin implements Listener {
         if (!griefprevention_enabled && !plotsquared_enabled) {
             Bukkit.getLogger().warning("[SlimeFly] No claim providers have been enabled, claimfly will be useless");
         }
-        
-        message_enable = StringUtil.deserialiseString(config.getString("string-enabled"));
-        message_disable = StringUtil.deserialiseString(config.getString("string-disabled"));
-        message_auto_disable = StringUtil.deserialiseString(config.getString("string-auto-disabled"));
-        message_no_perm = StringUtil.deserialiseString(config.getString("string-no-permission"));
-        message_already_off = StringUtil.deserialiseString(config.getString("string-already-off"));
-        message_already_flying = StringUtil.deserialiseString(config.getString("string-already-flying"));
-        message_reload = StringUtil.deserialiseString(config.getString("string-reload"));
 
+        strings.newConfig(config);
         manager.reloadConfig();
     }
-    
+
     @EventHandler
     public void handlePlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
         if (manager.getFlyEnabled(player)) {
             manager.setFly(player, false);
         }
-        
+        if (player.hasPermission("slimefly.use") && !player.hasPermission("slimefly.auto")) {
+            player.setAllowFlight(false);
+        }
+
+    }
+
+    public StringManager getStringManager() {
+        return strings;
     }
 
     public boolean getGPEnabled() {
@@ -130,7 +111,7 @@ public class SlimeFly extends JavaPlugin implements Listener {
     public boolean getP2Enabled() {
         return plotsquared_enabled;
     }
-    
+
     public int getCheckDelay() {
         return checkdelay;
     }
@@ -142,34 +123,4 @@ public class SlimeFly extends JavaPlugin implements Listener {
     public boolean getSlowfallingManual() {
         return slowfalling_manual;
     }
-
-    
-    public TextComponent getMessage_enable() {
-        return message_enable;
-    }
-
-    public TextComponent getMessage_disable() {
-        return message_disable;
-    }
-
-    public TextComponent getMessage_auto_disable() {
-        return message_auto_disable;
-    }
-
-    public TextComponent getMessage_no_perm() {
-        return message_no_perm;
-    }
-
-    public TextComponent getMessage_already_off() {
-        return message_already_off;
-    }
-
-    public TextComponent getMessage_already_flying() {
-        return message_already_flying;
-    }
-
-    public TextComponent getMessage_reload() {
-        return message_reload;
-    }
-
 }
