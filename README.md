@@ -1,6 +1,6 @@
-# SlimeFly
-
-![SlimeFly logo](https://github.com/SypTitan/slimefly/blob/main/logo/slimefly-logo.png?raw=true)
+<h1 align="center">
+  <img src=https://github.com/SypTitan/slimefly/blob/main/logo/slimefly-logo.png?raw=true alt="SlimeFly logo">
+</h1>
 
 **Slimefly** is a Spigot/Paper plugin that lets players fly in their claims and any they have build-level trust in. Download it on [Modrinth](https://modrinth.com/plugin/slimefly).
 
@@ -35,7 +35,9 @@ Configurable features include:
 
 ## Building and contributing
 
-To build the plugin yourself, clone the repository and run `mvn package`. The built jar will be in target/. I'm open for contributors, just submit a PR and I'll review it.
+To build the plugin yourself, clone the repository and run `mvn package`. The built jar will be at target/slimefly-<version>.jar 
+
+Contributors are welcome, just open a pull request!
 
 ### AI usage
 
